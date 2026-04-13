@@ -18,13 +18,22 @@ import com.jspider.insurance_policy_management.repository.UserRepository;
 public class CustomUserDetailsService implements UserDetailsService{
 	
 	@Autowired
-	private UserRepository repo;
-	
-	@Override
-	public UserDetails loadUserByUsername(String email) {
-		User user = repo.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found with email: " + email));
-		return new org.springframework.security.core.userdetails.User(user.getEmail(), user.getPassword(), List.of(new SimpleGrantedAuthority(user.getRole().name())));
-	}
+    private UserRepository repo;
+
+    @Override
+    public UserDetails loadUserByUsername(String email) {
+
+        User user = repo.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // ✅ IMPORTANT: Add ROLE_ prefix for @PreAuthorize("hasRole()") to work
+        return new org.springframework.security.core.userdetails.User(
+        	    user.getEmail(),
+        	    user.getPassword(),
+        	    List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
+        	);
+    }
+
 	
 
 }

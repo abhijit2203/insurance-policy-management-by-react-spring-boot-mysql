@@ -26,8 +26,6 @@ public class User {
 	@Enumerated(EnumType.STRING)
 	private Role role;
 
-	
-
 	public Long getId() {
 		return id;
 	}
@@ -67,12 +65,6 @@ public class User {
 	public void setRole(Role role) {
 		this.role = role;
 	}
-	
-	@Override
-	public String toString() {
-		return "User [id=" + id + ", name=" + name + ", email=" + email + ", password=" + password + ", role=" + role
-				+ "]";
-	}
 
 	@Override
 	public int hashCode() {
@@ -91,5 +83,12 @@ public class User {
 		return Objects.equals(email, other.email) && Objects.equals(id, other.id) && Objects.equals(name, other.name)
 				&& Objects.equals(password, other.password) && role == other.role;
 	}
+
+	@Override
+	public String toString() {
+		return "User [id=" + id + ", name=" + name + ", email=" + email + ", password=" + password + ", role=" + role
+				+ "]";
+	}
+
 
 }
